@@ -1,0 +1,51 @@
+/* Accent gradient heading */
+.gradient-text {
+  background: linear-gradient(90deg, #38bdf8, #8b5cf6, #34d399);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-fill-color: transparent;
+}
+
+/* Reusable card container with glow on hover */
+.card {
+  @apply rounded-2xl bg-slate-900/40 border border-slate-800/60 p-4 shadow-[0_8px_40px_rgba(0,0,0,0.35)];
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 60px rgba(56, 189, 248, 0.08), 0 8px 30px rgba(0,0,0,0.4);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+/* Loader spinner */
+.loader-spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  border: 2px solid rgba(56, 189, 248, 0.25);
+  border-top-color: #38bdf8;
+  animation: spin 0.9s linear infinite;
+  display: inline-block;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Content entrance animation */
+.animate-fade-in {
+  animation: fadeIn 480ms ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Budget status pill colors will be toggled via JS classes */
+.status-ok { @apply bg-emerald-500/15 border-emerald-500/30 text-emerald-200; }
+.status-warn { @apply bg-rose-500/15 border-rose-500/30 text-rose-200; }
+
+/* Table zebra striping */
+#cost-rows tr:nth-child(odd) {
+  background-color: rgba(148, 163, 184, 0.06);
+}
